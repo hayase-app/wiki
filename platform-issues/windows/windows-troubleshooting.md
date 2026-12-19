@@ -97,6 +97,37 @@ or via Windows Graphics Settings:
 2. Browse Hayase.exe
 3. Options → High performance → Save
 
+### Subtitle Flicker on Hybrid GPU Laptops
+
+**Symptoms:**
+
+* Subtitles flash the previous line briefly before correcting
+* Usually worse in true fullscreen, fine in windowed fullscreen
+* Doesn't happen on desktops with a single GPU
+
+**Cause:**
+
+On laptops with both an integrated and a dedicated GPU, the screen is usually connected to the integrated GPU. Frames rendered on the dedicated GPU get handed over before display, which can present them out of order. The High performance setting above may not apply to all Hayase processes, so forcing the dedicated GPU doesn't always help.
+
+**Fix:**
+
+Run Hayase on the integrated GPU instead:
+
+1. Close Hayase completely
+2. Settings → System → Display → Graphics
+3. Add Hayase.exe if it's not listed
+4. Options → Power saving → Save
+5. Restart Hayase
+
+**Verify:**
+
+Task Manager → Performance → Video Decode should show activity on the integrated GPU instead of the NVIDIA one
+
+**If it still flickers:**
+
+* Disable fullscreen optimizations: Hayase.exe → Properties → Compatibility
+* Use windowed fullscreen
+  
 ***
 
 **Related:** [Settings Reference](../../settings/settings-reference.md)
